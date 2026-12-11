@@ -7,8 +7,15 @@
 <meta name="description" content="Axis is an AI habit tracker that plans your day around your goals and ranks you up from Dust to Obsidian as you stay consistent. Join the waitlist.">
 <meta property="og:title" content="Axis: every habit starts as Dust">
 <meta property="og:description" content="An AI habit tracker that ranks you up from Dust to Obsidian. Join the waitlist.">
-<meta property="og:image" content="https://planwithaxis.com/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://planwithaxis.com/">
+<meta property="og:image" content="https://planwithaxis.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Six Axis ranks from Dust to Obsidian, with Obsidian glowing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://planwithaxis.com/">
+<link rel="preload" as="image" href="assets/ranks/obsidian.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,16 +26,40 @@
   html,body { background:#000; color:var(--ink); }
   body { font:16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
          min-height:100svh; display:flex; flex-direction:column; align-items:center;
-         padding:max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+         padding:max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+         position:relative; isolation:isolate; }
+  .atmosphere { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+         background:radial-gradient(ellipse 48% 85% at -8% 54%, rgba(111,112,167,.21), transparent 78%),
+                    radial-gradient(ellipse 48% 90% at 108% 46%, rgba(129,143,180,.19), transparent 78%); }
+  .orb { position:absolute; left:var(--x); bottom:-24px; width:var(--size); height:var(--size);
+         border-radius:50%; background:rgba(235,239,255,.8);
+         box-shadow:0 0 6px 2px rgba(205,216,255,.2), 0 0 18px 5px rgba(170,184,242,.09);
+         opacity:0; animation:rise var(--duration) var(--delay) linear infinite; }
+  @keyframes rise {
+    0% { transform:translate3d(0,0,0); opacity:0; }
+    12%,72% { opacity:var(--opacity); }
+    100% { transform:translate3d(var(--drift),calc(-100svh - 48px),0); opacity:0; }
+  }
   main { width:100%; max-width:440px; flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
   .icon { width:72px; height:72px; border-radius:16px; margin:8px 0 28px; }
   h1 { font-size:34px; line-height:1.15; font-weight:700; letter-spacing:-0.02em; }
-  h1 span { display:block; color:var(--quiet); }
+  h1 span { display:block; color:#c5c7d2;
+         text-shadow:0 0 14px rgba(224,229,255,.22), 0 0 34px rgba(190,201,255,.12); }
   .sub { color:var(--quiet); margin:16px 0 28px; font-size:16px; }
-  .ranks { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:32px; }
-  .rank { font-size:13px; letter-spacing:0.04em; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--quiet); }
-  .rank.lit { color:#000; background:var(--star); border-color:var(--star);
-              box-shadow:0 0 18px rgba(233,238,252,.55), 0 0 42px rgba(233,238,252,.25); }
+  .ranks { display:flex; justify-content:center; gap:14px; width:100%; max-width:400px;
+         padding:0; margin:0 0 32px; list-style:none; }
+  .rank { position:relative; flex:1; min-width:max-content; display:flex; flex-direction:column;
+         align-items:center; gap:2px; color:#a6a6ae; font-size:12px; }
+  .rank:not(:last-child)::after { content:"\2192"; content:"\2192" / ""; position:absolute; right:-14px; top:10px;
+         width:14px; color:#666875; font-size:14px; line-height:24px; }
+  .rank-art { position:relative; display:grid; place-items:center; width:100%; max-width:44px;
+         height:44px; }
+  .rank-art img { position:absolute; width:100%; height:100%; object-fit:contain; opacity:.78; filter:saturate(0); }
+  .rank.lit .rank-art img { opacity:1; filter:none; animation:earned 5s ease-in-out infinite; }
+  @keyframes earned { 0%,100% { filter:drop-shadow(0 0 4px rgba(213,218,255,.25)); } 50% { filter:drop-shadow(0 0 12px rgba(213,218,255,.6)); } }
+  .rank.lit { color:var(--star); }
+  .rank.lit .rank-art::before { content:""; position:absolute; inset:-12px;
+         border-radius:50%; background:radial-gradient(circle,rgba(213,218,255,.2),rgba(155,165,235,.06) 45%,transparent 72%); }
   form { width:100%; display:flex; flex-direction:column; gap:10px; }
   input[type=email] { width:100%; font:inherit; font-size:17px; color:var(--ink); background:#0d0d0d;
          border:1px solid var(--line); border-radius:14px; padding:16px; outline:none; }
@@ -38,28 +69,72 @@
   button:active { transform:scale(.99); }
   .perk { color:var(--quiet); font-size:13px; margin-top:14px; }
   .perk b { color:var(--ink); font-weight:600; }
+  .why { list-style:none; padding:0; margin:40px 0 0; width:100%; display:grid; gap:12px; text-align:left; }
+  .why li { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(13,13,13,.7); }
+  .why b { display:block; font-size:15px; font-weight:600; color:var(--ink); }
+  .why span { display:block; font-size:14px; color:var(--quiet); margin-top:2px; }
   footer { color:#5a5a5a; font-size:12px; margin-top:40px; text-align:center; }
   footer a { color:#5a5a5a; }
+  @media (max-width:480px) {
+    body { padding-left:16px; padding-right:16px; }
+  }
+  @media (max-width:360px) {
+    .ranks { gap:10px; }
+    .rank { font-size:11px; }
+    .rank:not(:last-child)::after { right:-10px; width:10px; font-size:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .orb { animation:none; bottom:var(--rest); opacity:calc(var(--opacity) * .6); }
+    .rank.lit .rank-art img { animation:none; filter:drop-shadow(0 0 8px rgba(213,218,255,.45)); }
+    button:active { transform:none; }
+  }
 </style>
 </head>
 <body>
+<div class="atmosphere" aria-hidden="true">
+  <span class="orb" style="--x:4%;--size:3px;--duration:25s;--delay:-8s;--opacity:.42;--drift:18px;--rest:24%"></span>
+  <span class="orb" style="--x:10%;--size:5px;--duration:32s;--delay:-23s;--opacity:.32;--drift:-14px;--rest:68%"></span>
+  <span class="orb" style="--x:16%;--size:2px;--duration:21s;--delay:-12s;--opacity:.5;--drift:24px;--rest:42%"></span>
+  <span class="orb" style="--x:22%;--size:4px;--duration:29s;--delay:-5s;--opacity:.28;--drift:-20px;--rest:13%"></span>
+  <span class="orb" style="--x:7%;--size:2px;--duration:23s;--delay:-19s;--opacity:.4;--drift:12px;--rest:85%"></span>
+  <span class="orb" style="--x:29%;--size:3px;--duration:34s;--delay:-17s;--opacity:.2;--drift:18px;--rest:55%"></span>
+  <span class="orb" style="--x:35%;--size:2px;--duration:31s;--delay:-3s;--opacity:.18;--drift:-12px;--rest:8%"></span>
+  <span class="orb" style="--x:64%;--size:2px;--duration:28s;--delay:-22s;--opacity:.18;--drift:16px;--rest:78%"></span>
+  <span class="orb" style="--x:72%;--size:3px;--duration:33s;--delay:-11s;--opacity:.24;--drift:-16px;--rest:33%"></span>
+  <span class="orb" style="--x:79%;--size:5px;--duration:35s;--delay:-26s;--opacity:.3;--drift:20px;--rest:73%"></span>
+  <span class="orb" style="--x:85%;--size:2px;--duration:22s;--delay:-7s;--opacity:.48;--drift:-10px;--rest:28%"></span>
+  <span class="orb" style="--x:92%;--size:4px;--duration:30s;--delay:-16s;--opacity:.36;--drift:-24px;--rest:51%"></span>
+  <span class="orb" style="--x:96%;--size:3px;--duration:26s;--delay:-22s;--opacity:.4;--drift:12px;--rest:88%"></span>
+  <span class="orb" style="--x:88%;--size:6px;--duration:38s;--delay:-3s;--opacity:.22;--drift:15px;--rest:10%"></span>
+</div>
 <main>
   <img class="icon" src="icon.png" alt="Axis app icon" width="72" height="72">
   <h1>Every habit starts as Dust.<span>Earn your rank.</span></h1>
   <p class="sub">Axis is an AI habit tracker that plans your day around your goals, and ranks you up as you stay consistent.</p>
 
-  <div class="ranks" aria-label="Ranks from Dust to Obsidian">
-    <span class="rank">Dust</span><span class="rank">Stone</span><span class="rank">Flint</span>
-    <span class="rank">Onyx</span><span class="rank">Quartz</span><span class="rank lit">Obsidian</span>
-  </div>
+  <ol class="ranks" aria-label="Rank progression from Dust to Obsidian">
+    <li class="rank"><div class="rank-art"><img src="assets/ranks/dust.webp" alt="" width="56" height="56"></div><span>Dust</span></li>
+    <li class="rank"><div class="rank-art"><img src="assets/ranks/stone.webp" alt="" width="56" height="56"></div><span>Stone</span></li>
+    <li class="rank"><div class="rank-art"><img src="assets/ranks/flint.webp" alt="" width="56" height="56"></div><span>Flint</span></li>
+    <li class="rank"><div class="rank-art"><img src="assets/ranks/onyx.webp" alt="" width="56" height="56"></div><span>Onyx</span></li>
+    <li class="rank"><div class="rank-art"><img src="assets/ranks/quartz.webp" alt="" width="56" height="56"></div><span>Quartz</span></li>
+    <li class="rank lit"><div class="rank-art"><img src="assets/ranks/obsidian.webp" alt="" width="56" height="56"></div><span>Obsidian</span></li>
+  </ol>
 
   <!-- LAUNCHLIST: replace FORM_ID in both places with the form's public ID -->
   <form data-launchlist-enhance="FORM_ID" action="https://embed.getlaunchlist.com/f/FORM_ID/submit" method="POST">
-    <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+    <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required aria-label="Email address">
     <input type="hidden" name="_channel" value="html">
     <button type="submit">Reserve my spot</button>
   </form>
+  <!-- LAUNCHLIST: optional social proof counter goes here once the list passes about 50 people -->
   <p class="perk">The first 500 get a <b>14-day free trial</b> and a <b>Founding</b> badge next to their rank.</p>
+
+  <ul class="why">
+    <li><b>A plan built on your why</b><span>Tell Axis AI what you want to change and why. It plans your day around it.</span></li>
+    <li><b>Ranks you earn, never buy</b><span>Six ranks from Dust to Obsidian. Only consistency moves you up.</span></li>
+    <li><b>Quiet until you earn the light</b><span>Greyscale every day. Starlight only for real progress.</span></li>
+  </ul>
 </main>
 <footer>
   iPhone only · launching early 2027<br>
