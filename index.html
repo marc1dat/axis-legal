@@ -3,131 +3,426 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Axis: earn your rank</title>
-<meta name="description" content="Axis is an AI habit tracker that plans your day around your goals and ranks you up from Dust to Obsidian as you stay consistent. Join the waitlist.">
-<meta property="og:title" content="Axis: every habit starts as Dust">
-<meta property="og:description" content="An AI habit tracker that ranks you up from Dust to Obsidian. Join the waitlist.">
+<title>axis. for iPhone</title>
+<meta name="description" content="axis is a calm daily planner for iPhone with an AI coach that knows your goals and plans around them. Free to use. Coming soon to the App Store.">
+<meta property="og:title" content="axis. Plan your days. Reach your goals.">
+<meta property="og:description" content="A calm daily planner for iPhone with an AI coach that knows your goals and plans around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://planwithaxis.com/">
-<meta property="og:image" content="https://planwithaxis.com/og.png">
+<meta property="og:image" content="https://planwithaxis.com/og-3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Six Axis ranks from Dust to Obsidian, with Obsidian glowing">
+<meta property="og:image:alt" content="axis. Plan your days. Reach your goals.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://planwithaxis.com/">
-<link rel="preload" as="image" href="assets/ranks/obsidian.webp">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#080809">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="https://embed.getlaunchlist.com/v1/embed.js" async></script>
 <style>
-  :root { --ink:#f2f2f2; --quiet:#8a8a8a; --line:#262626; --star:#e9eefc; }
-  * { box-sizing:border-box; margin:0; }
-  html,body { background:#000; color:var(--ink); }
-  body { font:16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-         min-height:100svh; display:flex; flex-direction:column; align-items:center;
-         padding:max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-         position:relative; isolation:isolate; }
-  .atmosphere { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
-         background:radial-gradient(ellipse 48% 85% at -8% 54%, rgba(111,112,167,.21), transparent 78%),
-                    radial-gradient(ellipse 48% 90% at 108% 46%, rgba(129,143,180,.19), transparent 78%); }
-  .orb { position:absolute; left:var(--x); bottom:-24px; width:var(--size); height:var(--size);
-         border-radius:50%; background:rgba(235,239,255,.8);
-         box-shadow:0 0 6px 2px rgba(205,216,255,.2), 0 0 18px 5px rgba(170,184,242,.09);
-         opacity:0; animation:rise var(--duration) var(--delay) linear infinite; }
-  @keyframes rise {
-    0% { transform:translate3d(0,0,0); opacity:0; }
-    12%,72% { opacity:var(--opacity); }
-    100% { transform:translate3d(var(--drift),calc(-100svh - 48px),0); opacity:0; }
-  }
-  main { width:100%; max-width:440px; flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .icon { width:72px; height:72px; border-radius:16px; margin:8px 0 28px; }
-  h1 { font-size:34px; line-height:1.15; font-weight:700; letter-spacing:-0.02em; }
-  h1 span { display:block; color:#c5c7d2;
-         text-shadow:0 0 14px rgba(224,229,255,.22), 0 0 34px rgba(190,201,255,.12); }
-  .sub { color:var(--quiet); margin:16px 0 28px; font-size:16px; }
-  .ranks { display:flex; justify-content:center; gap:14px; width:100%; max-width:400px;
-         padding:0; margin:0 0 32px; list-style:none; }
-  .rank { position:relative; flex:1; min-width:max-content; display:flex; flex-direction:column;
-         align-items:center; gap:2px; color:#a6a6ae; font-size:12px; }
-  .rank:not(:last-child)::after { content:"\2192"; content:"\2192" / ""; position:absolute; right:-14px; top:10px;
-         width:14px; color:#666875; font-size:14px; line-height:24px; }
-  .rank-art { position:relative; display:grid; place-items:center; width:100%; max-width:44px;
-         height:44px; }
-  .rank-art img { position:absolute; width:100%; height:100%; object-fit:contain; opacity:.78; filter:saturate(0); }
-  .rank.lit .rank-art img { opacity:1; filter:none; animation:earned 5s ease-in-out infinite; }
-  @keyframes earned { 0%,100% { filter:drop-shadow(0 0 4px rgba(213,218,255,.25)); } 50% { filter:drop-shadow(0 0 12px rgba(213,218,255,.6)); } }
-  .rank.lit { color:var(--star); }
-  .rank.lit .rank-art::before { content:""; position:absolute; inset:-12px;
-         border-radius:50%; background:radial-gradient(circle,rgba(213,218,255,.2),rgba(155,165,235,.06) 45%,transparent 72%); }
-  form { width:100%; display:flex; flex-direction:column; gap:10px; }
-  input[type=email] { width:100%; font:inherit; font-size:17px; color:var(--ink); background:#0d0d0d;
-         border:1px solid var(--line); border-radius:14px; padding:16px; outline:none; }
-  input[type=email]:focus { border-color:#5a5a5a; }
-  button { font:inherit; font-size:17px; font-weight:600; color:#000; background:var(--ink);
-           border:0; border-radius:14px; padding:16px; cursor:pointer; }
-  button:active { transform:scale(.99); }
-  .perk { color:var(--quiet); font-size:13px; margin-top:14px; }
-  .perk b { color:var(--ink); font-weight:600; }
-  footer { color:#5a5a5a; font-size:12px; margin-top:40px; text-align:center; }
-  footer a { color:#5a5a5a; }
-  @media (max-width:480px) {
-    body { padding-left:16px; padding-right:16px; }
-  }
-  @media (max-width:360px) {
-    .ranks { gap:10px; }
-    .rank { font-size:11px; }
-    .rank:not(:last-child)::after { right:-10px; width:10px; font-size:12px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    .orb { animation:none; bottom:var(--rest); opacity:calc(var(--opacity) * .6); }
-    .rank.lit .rank-art img { animation:none; filter:drop-shadow(0 0 8px rgba(213,218,255,.45)); }
-    button:active { transform:none; }
-  }
+:root{
+  color-scheme:dark;
+  --bg:#080809; --surface:#121214; --raised:#1c1c1f; --selected:#2a2a2e; --ring:#3a3a3f; --active:#36363a;
+  --fg:#f7f7f8; --soft:#c2c2c7; --quiet:#949499; --line:#28282c; --star:#dcd2f6;
+  --lavender:#c7b9ee; --sage:#b5d3ae; --sky:#a9c8ec; --peach:#f4c3a4; --butter:#f1de9c; --aqua:#9ed7d3; --rose:#edb5c2;
+  --gutter:clamp(20px,5vw,64px); --wide:1160px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:8px}
+ul{list-style:none;padding:0}
+.wrap{width:100%;max-width:calc(var(--wide) + 2*var(--gutter));margin:0 auto;padding-inline:var(--gutter)}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.lead{color:var(--soft);font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:pretty}
+.body{color:var(--quiet);text-wrap:pretty}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:#000;padding:10px 16px;border-radius:10px}
+
+/* top bar */
+.top{position:absolute;inset:0 0 auto;z-index:3;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;height:76px;gap:32px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.brand img{width:28px;height:28px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--fg)}
+
+/* hero */
+.hero{position:relative;isolation:isolate}
+.sky{position:absolute;inset:0 0 auto;height:min(980px,118svh);z-index:-1;overflow:hidden}
+.sky img{width:100%;height:100%;object-fit:cover;object-position:40% 100%}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(#08080966,#08080900 30%,#08080933 58%,#080809 98%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:40px;padding-top:124px}
+.hero .lead{max-width:30em;margin-top:24px;color:#dedee2}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:52px;padding:0 24px;border-radius:26px;background:#1c1c1fb3;border:1px solid #ffffff2e;font-weight:600;font-size:17px}
+.under{margin-top:14px;font-size:15px;color:var(--soft)}
+.hero .phone{justify-self:end}
+
+/* phone, drawn at the app's own 390-point width */
+.phone{--z:.9;zoom:var(--z);width:410px;padding:10px;border-radius:62px;background:#000;box-shadow:0 0 0 1.5px #4a4a50,0 0 0 5px #17171a,0 50px 90px #000c;flex:none}
+.screen{position:relative;width:390px;height:800px;border-radius:52px;overflow:hidden;background:var(--bg);font-size:16px;line-height:22px}
+.clock{position:absolute;inset:0 0 auto;z-index:2;height:54px;padding:18px 34px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between}
+.clock i{position:absolute;left:50%;top:12px;width:118px;height:34px;margin-left:-59px;border-radius:17px;background:#000}
+.clock svg{height:13px;margin-top:4px}
+.banner{position:relative;height:214px}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(#08080926,#08080938 55%,#08080999 80%,var(--bg))}
+.apphead{position:absolute;z-index:1;left:20px;right:20px;bottom:6px;display:flex;align-items:center;gap:10px}
+.apphead b{font-size:40px;line-height:46px;letter-spacing:-1.2px;flex:1}
+.flame{display:flex;align-items:center;gap:5px;height:36px;padding:0 12px 0 9px;border-radius:18px;background:#1c1c1fb8;border:1px solid #ffffff14;font-weight:600;font-size:15px}
+.flame svg{width:20px;height:20px}
+.me{width:36px;height:36px;border-radius:50%;background:#1c1c1fb8;border:1px solid #ffffff14;display:grid;place-items:center;font-weight:600;font-size:15px}
+.inbox{padding:8px 20px}
+.lab{font-size:20px;line-height:25px;font-weight:600;margin:14px 0 10px}
+.task{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 4px 8px 12px;margin-bottom:6px;border-radius:16px;background:var(--surface);text-align:left;transition:background .25s}
+.ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;flex:none;background:var(--c,var(--lavender))}
+.task .t{flex:1;min-width:0}
+.task .t b{display:block;font-size:17px;line-height:22px;font-weight:500;letter-spacing:-.01em}
+.task .t span{display:block;font-size:13px;line-height:18px;color:var(--quiet)}
+.tick{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.tick::before{content:"";grid-area:1/1;width:22px;height:22px;border-radius:50%;border:1.5px solid #65656b;transition:background .2s,border-color .2s}
+.tick::after{content:"";grid-area:1/1;width:10px;height:5px;border:solid #0b0b0c;border-width:0 0 2px 2px;transform:translateY(-1.5px) rotate(-45deg) scale(0);transition:transform .2s}
+[aria-pressed=true]>.tick::before,.done>.tick::before{background:var(--fg);border-color:var(--fg)}
+[aria-pressed=true]>.tick::after,.done>.tick::after{transform:translateY(-1.5px) rotate(-45deg) scale(1)}
+[aria-pressed=true]{background:#0d0d0f}
+[aria-pressed=true] b{color:var(--quiet);text-decoration:line-through;text-decoration-thickness:1px}
+[aria-pressed=true] .ico{opacity:.45}
+.tabs{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;padding:4px;border-radius:34px;background:#1c1c1fe6;border:1px solid #ffffff1f;box-shadow:0 10px 30px #0009}
+.tabs span{width:92px;height:54px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:14px;font-weight:500;gap:2px;color:var(--soft)}
+.tabs span:first-child{background:#ffffff1c;color:var(--fg)}
+.tabs img{width:25px;height:25px}
+
+section{scroll-margin-top:24px}
+
+/* plan with axis */
+.plan{padding-top:clamp(110px,14vw,190px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end}
+.split .lead{max-width:32em}
+.demo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);margin-top:56px;border-radius:32px;background:#0e0e10;border:1px solid var(--line);overflow:hidden}
+.chat{padding:36px;display:flex;flex-direction:column;gap:22px}
+.you{align-self:flex-end;max-width:86%;background:var(--selected);border-radius:20px 20px 6px 20px;padding:12px 16px}
+.reply{max-width:34em}
+.cards{border-radius:18px;background:var(--surface);padding:4px 0}
+.cards li{display:flex;align-items:center;gap:12px;padding:11px 16px}
+.cards b{display:block;font-weight:500;line-height:22px}
+.cards span span,.cards small{display:block;font-size:14px;line-height:19px;color:var(--quiet)}
+.act{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:44px}
+.act p{color:var(--quiet);font-size:15px}
+.pill{min-height:44px;padding:0 20px;border-radius:22px;background:var(--fg);color:#0b0b0c;font-weight:600;font-size:16px;transition:transform .15s}
+.pill:hover{background:#fff}.pill:active{transform:scale(.97)}
+.undo{min-height:44px;padding:0 8px;font-weight:600;font-size:15px}
+.composer{margin-top:auto;display:flex;align-items:center;min-height:52px;padding:0 6px 0 20px;border-radius:26px;background:var(--raised);border:1px solid #ffffff14;color:var(--quiet)}
+.composer svg{margin-left:auto;width:22px;color:var(--soft)}
+.composer i{width:40px;height:40px;border-radius:50%;background:var(--fg);display:grid;place-items:center;margin-left:12px}
+.composer i svg{margin:0;color:#0b0b0c;width:20px}
+.day{padding:36px;border-left:1px solid var(--line);min-height:640px}
+.day h3{font-size:22px;letter-spacing:-.02em}
+.day>p{color:var(--quiet);font-size:15px}
+.tl{margin-top:22px;position:relative}
+.tl::before{content:"";position:absolute;left:79px;top:14px;bottom:14px;width:1px;background:#3a3a40}
+.tl li{position:relative;display:grid;grid-template-columns:64px 30px minmax(0,1fr);align-items:start;padding-bottom:8px}
+.tl time{font-size:13px;line-height:18px;font-weight:600;color:var(--quiet);text-align:right;padding-top:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl li>i{width:7px;height:7px;border-radius:50%;background:#65656b;margin:19px auto 0;position:relative}
+.slot{display:flex;gap:12px;border-radius:16px;background:var(--surface);padding:10px 14px;min-height:var(--h,54px)}
+.slot b{display:block;font-weight:500;font-size:16px;line-height:21px}
+.slot small{display:block;font-size:13px;line-height:18px;color:var(--quiet)}
+.free{grid-column:3;justify-self:start;font-size:13px;line-height:18px;color:var(--quiet);padding:6px 0}
+.free::before{content:"+";margin-right:8px;color:#65656b}
+.tl li.new{display:none}
+.added .tl li.new{display:grid;animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+.added .tl li.new:nth-of-type(2n){animation-delay:.09s}
+.added .new .slot{background:var(--active)}.added .new>i{background:var(--fg)}
+.added .before{display:none}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+
+/* everyday */
+.every{padding-top:clamp(120px,14vw,190px)}
+.every h2{max-width:15em}
+.trio{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:56px}
+.trio figure{display:flex;flex-direction:column}
+.pic{height:330px;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-bottom:26px}
+figcaption h3{margin-bottom:6px}
+.lists div{position:relative;flex:1;border-radius:20px;overflow:hidden}
+.lists img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lists div::after{content:"";position:absolute;inset:0;background:linear-gradient(#0808091a,#080809a6)}
+.lists b{position:absolute;left:18px;right:18px;bottom:11px;z-index:1;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.widget{border-radius:26px;background:#0b0b0c;border:1px solid var(--line);padding:18px 18px 14px}
+.whead{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:8px}
+.whead span{font-weight:400;font-size:14px;color:var(--quiet)}
+.widget button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;font-size:16px;background:none}
+.widget button b{font-weight:400;flex:1;min-width:0}
+.widget small{font-size:14px;color:var(--quiet);white-space:nowrap}
+.widget .tick{width:26px;margin-right:-2px}
+.note{border-radius:24px;background:var(--selected);padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:20px}
+.note img{width:40px;height:40px;border-radius:10px}
+.note b{display:block;font-weight:600}.note span{color:var(--soft)}
+.opts{border-radius:18px;background:#1c1c1f;overflow:hidden}
+.opts li{padding:12px 18px;font-size:16px;line-height:22px}.opts li+li{border-top:1px solid #ffffff14}
+
+/* goals */
+.goals{position:relative;isolation:isolate;margin-top:clamp(120px,14vw,190px)}
+.peaks{position:absolute;inset:0 0 auto;height:900px;z-index:-1}
+.peaks img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.5) brightness(.62)}
+.peaks::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),#08080900 26%,#08080926 55%,var(--bg))}
+.goals .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:center;padding-top:120px}
+.goals .lead{margin-top:22px;max-width:28em;color:#e4e4e8}
+.goals .phone{--z:.86}
+.gp{padding:70px 24px 0}
+.gp .big{display:flex;gap:14px;align-items:center;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.6px}
+.gp .big i{width:48px;height:48px;border-radius:50%;background:#3a1a20;display:grid;place-items:center;flex:none}
+.gp .big img{width:32px;height:32px}
+.gp blockquote{margin:22px 0 4px;padding-left:16px;border-left:2px solid var(--ring);font-style:italic;color:var(--soft);font-size:17px;line-height:25px}
+.habit{padding:13px 14px;border-radius:16px;background:var(--surface);margin-bottom:6px}
+.habit div{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:500}
+.habit small{display:block;font-size:13px;line-height:18px;font-weight:400;color:var(--quiet)}
+.dots{display:flex;justify-content:space-between;margin-top:12px;padding:0 2px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--ring)}
+.dots .k{background:var(--star)}.dots .r{background:none;box-shadow:inset 0 0 0 1.5px var(--ring)}
+.box{padding:14px 16px;border-radius:16px;background:var(--surface);font-size:16px;line-height:22px}
+.ask{margin-top:18px;height:50px;border-radius:25px;background:var(--fg);color:#0b0b0c;font-weight:600;display:grid;place-items:center}
+
+/* price */
+.price{padding-top:clamp(110px,13vw,180px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;margin-top:52px;border-top:1px solid var(--line)}
+.cols>div{padding:34px 0 0;padding-right:clamp(24px,5vw,72px)}
+.cols>div+div{border-left:1px solid var(--line);padding-left:clamp(24px,5vw,72px);padding-right:0}
+.cost{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:4px}
+.cost+p{color:var(--quiet);margin-top:8px;min-height:3.1em}
+.has{margin-top:22px}
+.has li{padding:12px 0;border-top:1px solid var(--line);line-height:1.45}
+.fine{color:var(--quiet);font-size:15px;margin-top:30px}
+
+/* questions */
+.faq{padding-top:clamp(110px,13vw,180px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:16px 0;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.35;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border:solid var(--quiet);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 6px 0 0;flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+details p{color:var(--soft);padding:0 32px 24px 0;text-wrap:pretty}
+details p+p{margin-top:-10px}
+
+footer{margin-top:clamp(110px,13vw,180px);border-top:1px solid var(--line);padding:36px 0 max(40px,env(safe-area-inset-bottom));font-size:15px;color:var(--quiet)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+footer .brand{color:var(--fg);margin-right:auto}
+footer a:not(.brand){display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer a:hover{color:var(--fg)}
+
+@media (max-width:1000px){
+  .hero .phone{--z:.76}
+  .goals .phone{--z:.74}
+  .trio{grid-template-columns:1fr 1fr}
+  .trio figure:first-child{grid-column:1/-1}
+  .trio figure:first-child .pic{flex-direction:row;height:200px}
+}
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:128px;gap:56px}
+  .hero .phone,.goals .phone{justify-self:center;--z:.84}
+  .sky{height:900px}.sky img{object-position:32% 100%}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .demo{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .day{border-left:0;border-top:1px solid var(--line);min-height:0}
+  .goals .wrap{grid-template-columns:minmax(0,1fr);padding-top:100px}
+  .goals .wrap>div:last-child{order:-1}
+  .peaks img{filter:saturate(.5) brightness(.4)}
+  .faq{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .top nav a:not(.keep){display:none}.top nav{margin-right:-14px}
+  .hero .wrap{padding-top:112px}
+  .hero .phone,.goals .phone{--z:min(.84,calc((100vw - 40px)/410px))}
+  .chat,.day{padding:24px 18px}
+  .demo{border-radius:26px;margin-inline:-6px}
+  .tl li{grid-template-columns:60px 24px minmax(0,1fr)}.tl::before{left:71.5px}
+  .trio{grid-template-columns:minmax(0,1fr);gap:48px}
+  .pic,.trio figure:first-child .pic{height:auto;flex-direction:column;margin-bottom:20px}
+  .lists div{flex:none;height:92px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cols>div{padding-right:0}
+  .cols>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-top:40px}
+  .cost+p{min-height:0}
+  footer .brand{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="atmosphere" aria-hidden="true">
-  <span class="orb" style="--x:4%;--size:3px;--duration:25s;--delay:-8s;--opacity:.42;--drift:18px;--rest:24%"></span>
-  <span class="orb" style="--x:10%;--size:5px;--duration:32s;--delay:-23s;--opacity:.32;--drift:-14px;--rest:68%"></span>
-  <span class="orb" style="--x:16%;--size:2px;--duration:21s;--delay:-12s;--opacity:.5;--drift:24px;--rest:42%"></span>
-  <span class="orb" style="--x:22%;--size:4px;--duration:29s;--delay:-5s;--opacity:.28;--drift:-20px;--rest:13%"></span>
-  <span class="orb" style="--x:7%;--size:2px;--duration:23s;--delay:-19s;--opacity:.4;--drift:12px;--rest:85%"></span>
-  <span class="orb" style="--x:29%;--size:3px;--duration:34s;--delay:-17s;--opacity:.2;--drift:18px;--rest:55%"></span>
-  <span class="orb" style="--x:35%;--size:2px;--duration:31s;--delay:-3s;--opacity:.18;--drift:-12px;--rest:8%"></span>
-  <span class="orb" style="--x:64%;--size:2px;--duration:28s;--delay:-22s;--opacity:.18;--drift:16px;--rest:78%"></span>
-  <span class="orb" style="--x:72%;--size:3px;--duration:33s;--delay:-11s;--opacity:.24;--drift:-16px;--rest:33%"></span>
-  <span class="orb" style="--x:79%;--size:5px;--duration:35s;--delay:-26s;--opacity:.3;--drift:20px;--rest:73%"></span>
-  <span class="orb" style="--x:85%;--size:2px;--duration:22s;--delay:-7s;--opacity:.48;--drift:-10px;--rest:28%"></span>
-  <span class="orb" style="--x:92%;--size:4px;--duration:30s;--delay:-16s;--opacity:.36;--drift:-24px;--rest:51%"></span>
-  <span class="orb" style="--x:96%;--size:3px;--duration:26s;--delay:-22s;--opacity:.4;--drift:12px;--rest:88%"></span>
-  <span class="orb" style="--x:88%;--size:6px;--duration:38s;--delay:-3s;--opacity:.22;--drift:15px;--rest:10%"></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/star.webp" alt="" width="28" height="28">axis.</a>
+  <nav aria-label="Main">
+    <a href="#plan">Axis AI</a><a href="#goals">Goals</a><a class="keep" href="#price">Pricing</a><a class="keep" href="#questions">Questions</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="sky"><img src="img/night-sky.webp" alt="" width="1600" height="1066" fetchpriority="high"></div>
+  <div class="wrap">
+    <div>
+      <h1>Plan your days. Reach your goals.</h1>
+      <p class="lead">axis is a calm daily planner for iPhone, with an AI coach that knows your goals and plans around them.</p>
+      <p class="soon">Coming soon to the App Store</p>
+      <p class="under">Free to use. No ads.</p>
+    </div>
+    <div class="phone" role="group" aria-label="The axis Inbox. Tap a task to tick it off.">
+      <div class="screen">
+        <div class="clock" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 50 13" fill="currentColor"><rect y="8" width="3.4" height="5" rx="1"/><rect x="5" y="5.5" width="3.4" height="7.5" rx="1"/><rect x="10" y="3" width="3.4" height="10" rx="1"/><rect x="15" width="3.4" height="13" rx="1"/><rect x="25.5" y=".5" width="21" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".5"/><rect x="27.2" y="2.2" width="17.6" height="8.6" rx="2.2"/><rect x="47.8" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div>
+        <div class="banner"><img src="img/pink-sunrise.webp" alt="" width="820" height="546">
+          <div class="apphead"><b>Inbox</b>
+            <span class="flame"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2702E"/><stop offset="1" stop-color="#FF9F43"/></linearGradient><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFBC70"/><stop offset="1" stop-color="#FFE0AE"/></linearGradient></defs><path fill="url(#f1)" d="M32 4C36 14 50 22 50 40C50 52 42 60 32 60C22 60 14 52 14 41C14 33 18 27 22 23C22 29 25 32 28 33C26 22 28 12 32 4Z"/><path fill="url(#f2)" d="M32 30C35 36 41 40 41 47C41 53 37 57 32 57C27 57 23 53 23 47C23 41 29 37 32 30Z"/></svg>12</span>
+            <span class="me">S</span></div>
+        </div>
+        <div class="inbox">
+          <p class="lab">To do</p>
+          <button class="task" aria-pressed="false"><span class="ico" style="--c:var(--sky)">💧</span><span class="t"><b>Drink water</b><span>Today · 8:00 AM · Every day</span></span><span class="tick"></span></button>
+          <button class="task" aria-pressed="false"><span class="ico" style="--c:var(--peach)">👟</span><span class="t"><b>Easy run</b><span>Today · 6:00 PM · 25 min</span></span><span class="tick"></span></button>
+          <button class="task" aria-pressed="false"><span class="ico" style="--c:var(--lavender)">📖</span><span class="t"><b>Read 10 pages</b><span>Today · 9:30 PM · Every day</span></span><span class="tick"></span></button>
+          <button class="task" aria-pressed="false"><span class="ico" style="--c:var(--rose)">🎁</span><span class="t"><b>Buy Mum’s present</b><span>Tomorrow</span></span><span class="tick"></span></button>
+          <p class="lab">Completed</p>
+          <button class="task" aria-pressed="true"><span class="ico" style="--c:var(--sage)">🥗</span><span class="t"><b>Plan this week’s meals</b><span>Today</span></span><span class="tick"></span></button>
+        </div>
+        <div class="tabs" aria-hidden="true"><span><img src="img/inbox.webp" alt="">Inbox</span><span><img src="img/upcoming.webp" alt="">Upcoming</span><span><img src="img/axis-tab.webp" alt="">Axis</span></div>
+      </div>
+    </div>
+  </div>
 </div>
-<main>
-  <img class="icon" src="icon.png" alt="Axis app icon" width="72" height="72">
-  <h1>Every habit starts as Dust.<span>Earn your rank.</span></h1>
-  <p class="sub">Axis is an AI habit tracker that plans your day around your goals, and ranks you up as you stay consistent.</p>
 
-  <ol class="ranks" aria-label="Rank progression from Dust to Obsidian">
-    <li class="rank"><div class="rank-art"><img src="assets/ranks/dust.webp" alt="" width="56" height="56"></div><span>Dust</span></li>
-    <li class="rank"><div class="rank-art"><img src="assets/ranks/stone.webp" alt="" width="56" height="56"></div><span>Stone</span></li>
-    <li class="rank"><div class="rank-art"><img src="assets/ranks/flint.webp" alt="" width="56" height="56"></div><span>Flint</span></li>
-    <li class="rank"><div class="rank-art"><img src="assets/ranks/onyx.webp" alt="" width="56" height="56"></div><span>Onyx</span></li>
-    <li class="rank"><div class="rank-art"><img src="assets/ranks/quartz.webp" alt="" width="56" height="56"></div><span>Quartz</span></li>
-    <li class="rank lit"><div class="rank-art"><img src="assets/ranks/obsidian.webp" alt="" width="56" height="56"></div><span>Obsidian</span></li>
-  </ol>
+<section class="plan wrap" id="plan">
+  <div class="split">
+    <h2>Say what you want. Axis finds the time.</h2>
+    <p class="lead">Axis AI can see your goals and what’s already on your list, so its plans fit the day you actually have. Nothing in your planner changes until you tap.</p>
+  </div>
+  <div class="demo" id="demo">
+    <div class="chat">
+      <p class="you">What’s on today?</p>
+      <p class="reply">Slides at 9, lunch with Mia at 1, study from 3 to 5, and dinner at 7:30.</p>
+      <p class="you">I want to get closer to my 5K today. Where does training fit?</p>
+      <p class="reply">You’re free from 5 to 7:30, so 6:00 is a good time to run. Keep the pace easy today, then stretch.</p>
+      <ul class="cards">
+        <li><i class="ico" style="--c:var(--peach);font-style:normal">👟</i><span><b>Easy run</b><small>Today · 6:00 PM · 25 min</small></span></li>
+        <li><i class="ico" style="--c:var(--aqua);font-style:normal">🧘</i><span><b>Stretch</b><small>Today · 6:30 PM · 10 min</small></span></li>
+      </ul>
+      <div class="act"><p id="state" role="status"></p><button class="pill" id="add">Add 2 tasks</button><button class="undo" id="undo" hidden>Undo</button></div>
+      <div class="composer" aria-hidden="true">Ask Axis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+    </div>
+    <div class="day">
+      <h3>Thursday</h3><p>14 January</p>
+      <ol class="tl" style="list-style:none;padding:0">
+        <li><time>9:00 AM</time><i></i><div class="slot" style="--h:78px"><span class="ico" style="--c:var(--butter)">📝</span><span><b>Finish the slides</b><small>2 h</small></span></div></li>
+        <li><span class="free">2 h free</span></li>
+        <li><time>1:00 PM</time><i></i><div class="slot"><span class="ico" style="--c:var(--rose)">🍜</span><span><b>Lunch with Mia</b><small>1 h</small></span></div></li>
+        <li><span class="free">1 h free</span></li>
+        <li><time>3:00 PM</time><i></i><div class="slot" style="--h:78px"><span class="ico" style="--c:var(--lavender)">📚</span><span><b>Study</b><small>2 h</small></span></div></li>
+        <li class="before"><span class="free">2 h 30 min free</span></li>
+        <li class="new"><span class="free">1 h free</span></li>
+        <li class="new"><time>6:00 PM</time><i></i><div class="slot"><span class="ico" style="--c:var(--peach)">👟</span><span><b>Easy run</b><small>25 min</small></span></div></li>
+        <li class="new"><time>6:30 PM</time><i></i><div class="slot"><span class="ico" style="--c:var(--aqua)">🧘</span><span><b>Stretch</b><small>10 min</small></span></div></li>
+        <li class="new"><span class="free">50 min free</span></li>
+        <li><time>7:30 PM</time><i></i><div class="slot"><span class="ico" style="--c:var(--sage)">🍲</span><span><b>Dinner at home</b><small>1 h</small></span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <form data-launchlist-enhance="frm_qyzkcdamn6jy" action="https://embed.getlaunchlist.com/f/frm_qyzkcdamn6jy/submit" method="POST">
-    <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required aria-label="Email address">
-    <input type="hidden" name="_channel" value="html">
-    <button type="submit">Reserve my spot</button>
-  </form>
-  <!-- LAUNCHLIST: optional social proof counter goes here once the list passes about 50 people -->
-  <p class="perk">The first 500 get a <b>14-day free trial</b> and a <b>Founding</b> badge next to their rank.</p>
+<section class="every wrap">
+  <h2>One quiet place for everything else in your day</h2>
+  <div class="trio">
+    <figure><div class="pic lists">
+        <div><img src="img/ocean-sunset.webp" alt="" loading="lazy"><b>Home</b></div>
+        <div><img src="img/painted-hills.webp" alt="" loading="lazy"><b>Study</b></div>
+        <div><img src="img/sunlit-lake.webp" alt="" loading="lazy"><b>Training</b></div></div>
+      <figcaption><h3>Lists that feel like yours</h3><p class="body">Give each list its own colour and photo. Habits can repeat every day, every week, or only on the days you choose.</p></figcaption></figure>
+    <figure><div class="pic"><div class="widget" role="group" aria-label="Today widget. Tap a task to tick it off.">
+        <p class="whead">Today · Thu 14 Jan<span id="left">2 of 3 left</span></p>
+        <button aria-pressed="true"><span class="ico" style="--c:var(--sky)">💧</span><b>Drink water</b><small>8:00 AM</small><span class="tick"></span></button>
+        <button aria-pressed="false"><span class="ico" style="--c:var(--peach)">👟</span><b>Easy run</b><small>6:00 PM</small><span class="tick"></span></button>
+        <button aria-pressed="false"><span class="ico" style="--c:var(--lavender)">📖</span><b>Read</b><small>9:30 PM</small><span class="tick"></span></button></div></div>
+      <figcaption><h3>Tick things off from your Home Screen</h3><p class="body">Widgets show what’s left today and what’s next, so you don’t have to open the app.</p></figcaption></figure>
+    <figure><div class="pic"><div class="note"><img src="icon.png" alt=""><p><b>Easy run</b><span>Today at 6:00 PM</span></p></div>
+        <ul class="opts"><li>Done</li><li>Snooze</li></ul></div>
+      <figcaption><h3>Reminders you can answer</h3><p class="body">Mark a task done or snooze it straight from the notification. Set up to three reminders for a task.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="goals" id="goals">
+  <div class="peaks"><img src="img/misty-peaks.webp" alt="" loading="lazy" width="1600" height="1066"></div>
+  <div class="wrap">
+    <div class="phone" role="img" aria-label="A goal page in axis: Run a 5K, with the reason for it, two linked habits and the days each one was kept.">
+      <div class="screen" aria-hidden="true">
+        <div class="clock"><span>9:41</span><i></i></div>
+        <div class="gp">
+          <p class="big"><i><img src="img/goal.webp" alt=""></i>Run a 5K</p>
+          <blockquote>I want to feel strong and have energy for the rest of my day.</blockquote>
+          <p class="lab">Habits for this goal</p>
+          <div class="habit"><div><span class="ico" style="--c:var(--peach)">👟</span><span>Easy run<small>Tue, Thu and Sat</small></span></div><p class="dots" data-d="rkrrkrkrkrrmrr"></p></div>
+          <div class="habit"><div><span class="ico" style="--c:var(--aqua)">🧘</span><span>Stretch<small>Every day</small></span></div><p class="dots" data-d="kkmkkkkkmkkkkk"></p></div>
+          <p class="lab">What done looks like</p>
+          <p class="box">I run 5 km without stopping.</p>
+          <p class="lab">Next step</p>
+          <p class="box">Find a flat 3 km loop near home.</p>
+          <p class="ask">Ask Axis about this goal</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>Keep the reason in sight</h2>
+      <p class="lead">Write down why a goal matters, link the habits that lead to it, and see the days you kept them. When you ask Axis for a plan, it starts from here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price wrap" id="price">
+  <h2>The planner is free</h2>
+  <div class="cols">
+    <div><h3>axis</h3><p class="cost">Free</p><p>Everything you need to plan your days.</p>
+      <ul class="has"><li>Tasks, habits, lists and calendar</li><li>Goals and stats</li><li>Reminders and widgets</li><li>iCloud backup</li><li>10 Axis AI messages a day</li></ul></div>
+    <div><h3>axis Pro</h3><p class="cost">A$59.99 a year</p><p>New subscribers start with a 7-day free trial. Or pay A$9.99 a month, without a trial.</p>
+      <ul class="has"><li>Everything in axis</li><li>Unlimited Axis AI messages, with fair use</li><li>Voice chat with Axis</li><li>Custom task icons</li><li>Special app icons</li></ul></div>
+  </div>
+  <p class="fine">Prices vary by country. Subscriptions renew until you cancel, which you can do any time in your Apple Account settings.</p>
+</section>
+
+<section class="faq wrap" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>When can I get axis?</summary><p>Soon. We’re getting it ready for the App Store now, and the download link will be on this page the day it’s out.</p></details>
+    <details><summary>What does Axis AI see?</summary><p>To write a reply, Axis AI sends your messages and open tasks to OpenAI, along with your name, goals, habits and a summary of your progress. It asks for your permission first, and you can stop sharing your goals and progress in Settings.</p><p>You need to sign in with Apple to use Axis AI. The rest of axis works without an account.</p></details>
+    <details><summary>Where is my planner kept?</summary><p>Your tasks, goals and chats are stored on your iPhone. Tasks and goals are also backed up to your own iCloud, and you can turn that off. There are no ads and no tracking.</p></details>
+    <details><summary>Does it work on iPad or Android?</summary><p>axis is made for iPhone. There’s no iPad or Android version at the moment.</p></details>
+    <details><summary>How do I get in touch?</summary><p>Email <a href="mailto:use.axis@proton.me">use.axis@proton.me</a>.</p></details>
+  </div>
+</section>
 </main>
-<footer>
-  iPhone only · launching early 2027<br>
-  We only use your email to tell you about Axis. Unsubscribe any time.
-</footer>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="img/star.webp" alt="" width="28" height="28">axis.</a>
+  <a href="https://planwithaxis.com/privacy">Privacy</a><a href="https://planwithaxis.com/terms">Terms</a><a href="mailto:use.axis@proton.me">use.axis@proton.me</a><span>© 2026 axis.</span>
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-d]').forEach(function(p){
+    p.dataset.d.split('').forEach(function(c){var i=document.createElement('i');i.className=c;p.appendChild(i)})
+  });
+  var widget=document.querySelector('.widget'),left=document.getElementById('left');
+  document.querySelectorAll('button[aria-pressed]').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+      if(widget.contains(b)){var n=widget.querySelectorAll('[aria-pressed=false]').length;left.textContent=n?n+' of 3 left':'All done'}
+    })
+  });
+  var demo=document.getElementById('demo'),add=document.getElementById('add'),undo=document.getElementById('undo'),state=document.getElementById('state');
+  function set(on){demo.classList.toggle('added',on);add.hidden=on;undo.hidden=!on;state.textContent=on?'Added 2 tasks to Inbox':'';(on?undo:add).focus({preventScroll:true})}
+  add.addEventListener('click',function(){set(true)});
+  undo.addEventListener('click',function(){set(false)});
+})();
+</script>
 </body>
 </html>
